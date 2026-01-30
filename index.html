@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacts Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Auth Section -->
+    <div id="auth-section" class="section">
+      <div class="auth-card">
+        <div class="logo">
+          <span class="logo-icon">📇</span>
+          <h1>Contacts Manager</h1>
+        </div>
+        
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="register">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <p id="login-error" class="error-msg"></p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-group">
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" required minlength="6" placeholder="Min 6 characters">
+          </div>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+          <p id="register-error" class="error-msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="app-section" class="section hidden">
+      <header class="app-header">
+        <div class="header-left">
+          <span class="logo-icon-sm">📇</span>
+          <h2>My Contacts</h2>
+        </div>
+        <div class="header-right">
+          <span id="user-email" class="user-email"></span>
+          <button id="logout-btn" class="btn btn-ghost">Logout</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+          <h3 id="form-title">Add New Contact</h3>
+          <form id="contact-form">
+            <input type="hidden" id="contact-id">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Name *</label>
+                <input type="text" id="contact-name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" placeholder="john@example.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-phone">Phone</label>
+                <input type="tel" id="contact-phone" placeholder="+1 234 567 890">
+              </div>
+              <div class="form-group">
+                <label for="contact-notes">Notes</label>
+                <input type="text" id="contact-notes" placeholder="Met at conference...">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Add Contact</button>
+              <button type="button" class="btn btn-ghost hidden" id="cancel-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Contacts List -->
+        <div class="contacts-section">
+          <div class="contacts-header">
+            <h3>Your Contacts</h3>
+            <span id="contact-count" class="contact-count">0 contacts</span>
+          </div>
+          <div id="contacts-list" class="contacts-list">
+            <div class="empty-state">
+              <span class="empty-icon">👤</span>
+              <p>No contacts yet. Add your first contact above!</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
